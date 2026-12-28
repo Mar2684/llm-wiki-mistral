@@ -1,0 +1,15 @@
+# Git ignore for Second Brain
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Obsidian (if used)
+.obsidian/
+-obsidian.lock
