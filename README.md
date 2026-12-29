@@ -7,6 +7,7 @@ Une base de connaissances personnelle alimentée par LLM, basée sur le pattern 
 Un système où :
 - **raw/** contient vos sources brutes (PDF, articles, notes) — immuables
 - **wiki/** contient la base de connaissances générée par LLM — pages interconnectées
+- **app/** est une interface graphique locale pour visualiser le wiki
 - L'LLM compile vos sources en pages wiki structurées et répond à vos questions avec citations
 
 ## Démarrage rapide
@@ -21,7 +22,7 @@ cd llm-wiki-mistral
 Déposez vos fichiers (PDF, Markdown, texte) dans le dossier `raw/`.
 
 ### 3. Ouvrir avec Vibe
-Ouvrez un session Vibe dans ce dossier et dites à l'LLM :
+Ouvrez une session Vibe dans ce dossier et dites à l'LLM :
 > « Ingère les sources dans raw/ et construis le wiki »
 
 ### 4. Poser des questions
@@ -30,10 +31,19 @@ Ouvrez un session Vibe dans ce dossier et dites à l'LLM :
 
 L'LLM cherche dans le wiki et répond avec des citations [[page]].
 
+### 5. Visualiser le wiki (optionnel)
+
+**Windows — sans terminal :** double-cliquez sur `Ouvrir Second Brain.vbs`
+
+**Avec Python :** `python app/serve.py`
+
 ## Structure
 
 ```text
 llm-wiki-mistral/
+├── Ouvrir Second Brain.vbs  # Double-clic launcher (Windows)
+├── Fermer Second Brain.vbs  # Double-clic shutdown (Windows)
+├── LISEZ-MOI.txt            # Instructions Windows simples
 ├── raw/              # Vos sources brutes (immuables)
 ├── wiki/             # Base de connaissances générée par LLM
 │   ├── index.md      # Catalogue de toutes les pages
@@ -42,6 +52,17 @@ llm-wiki-mistral/
 │   ├── entities/     # Personnes, organisations, lieux
 │   ├── sources/      # Résumé de chaque source
 │   └── synthesis/    # Synthèses cross-source
+├── app/              # Interface graphique locale
+│   ├── index.html    # Graphe global (page par défaut)
+│   ├── provenance.html
+│   ├── sante.html
+│   ├── chronologie.html
+│   ├── git.html
+│   ├── build.py      # Compile wiki + Git → snapshot
+│   ├── serve.py      # Serveur local
+│   ├── assets/       # JS/CSS du frontend
+│   ├── data/         # Fichiers générés (snapshot.js, logs)
+│   └── tests/        # Tests Python et Node
 ├── templates/        # Templates de pages (référence)
 ├── .vibe/skills/     # Skills d'opération LLM
 ├── AGENTS.md         # Schéma pour l'LLM (lu au démarrage)
@@ -59,6 +80,17 @@ Dites simplement en langage naturel :
 | « Ajoute ce fichier » | Ingère une nouvelle source, met à jour le wiki |
 | « Fais un check » | Audite les contradictions, orphelins, gaps |
 | « Capture cette session » | Sauvegarde la conversation en source |
+
+## Application graphique
+
+L'app offre :
+- Un **graphe global** interactif des pages wiki
+- La **provenance** des informations (sources → concepts → synthèses)
+- Un contrôle de **santé** du wiki (liens cassés, orphelins)
+- Une **chronologie** des opérations
+- Une vue **Git** du dépôt local
+
+Voir [app/README.md](app/README.md) pour les détails.
 
 ## Templates de pages
 
