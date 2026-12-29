@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chronologie réelle des opérations du LLM Wiki de ce Second Brain">
+  <title>Chronologie · Second Brain</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-view="timeline">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ESPACE DE CONNAISSANCE</p>
+          <h1>Chronologie</h1>
+          <p class="topbar-description">Suivez la construction du wiki à partir des entrées datées de <code>wiki/log.md</code>.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input class="js-search" type="search" placeholder="Rechercher une opération…" aria-label="Rechercher une opération">
+          </label>
+          <span class="instance-badge" data-instance-badge>INSTANCE LOCALE</span>
+        </div>
+      </header>
+      <section class="timeline-workspace" aria-label="Chronologie des opérations du wiki">
+        <div class="timeline-panel panel">
+          <div class="timeline-header">
+            <div><h2>Activité du wiki</h2><p>Les opérations réellement consignées dans le journal local.</p></div>
+            <span class="type-pill success" data-timeline-visible>0 / 0 opérations</span>
+          </div>
+          <div class="timeline" data-timeline></div>
+        </div>
+        <aside class="activity-panel panel" data-activity></aside>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
