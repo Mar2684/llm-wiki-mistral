@@ -1,6 +1,6 @@
 # Application Second Brain
 
-Interface locale de visualisation d'un LLM Wiki. **Cada dossier `app/` appartient à un seul Second Brain.**
+Interface locale de visualisation d'un LLM Wiki. **Chaque dossier `app/` appartient à un seul Second Brain.**
 
 ## Ouvrir sans terminal sous Windows
 
@@ -8,7 +8,7 @@ Double-cliquez sur **`Ouvrir Second Brain.vbs`** à la racine du projet. Patient
 
 Pour fermer l'application, double-cliquez sur **`Fermer Second Brain.vbs`**. Le script vérifie le processus avant de l'arrêter.
 
-Ces deux lanceurs sont aussi présents dans `app/` : lors de la copie de `app/` vers un autre Second Brain, double-cliquez sur `app/Ouvrir Second Brain.vbs` dans le nouveau projet. Le guide [LISEZ-MOI.txt](../LISEZ-MOI.txt) résume la procédure pour une personne non technique.
+Ces deux lanceurs sont aussi présents dans `app/` : lors de la copie de `app/` vers un autre Second Brain, double-cliquez sur `app/Ouvrir Second Brain.vbs` dans le nouveau projet.
 
 ## Lancer cette instance
 
