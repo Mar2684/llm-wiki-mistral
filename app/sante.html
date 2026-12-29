@@ -3,109 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Maquette HTML de la vue Santé du LLM Wiki">
-  <title>Santé du wiki · secondBrain</title>
+  <meta name="description" content="Audit structurel du LLM Wiki de ce Second Brain">
+  <title>Santé du wiki · Second Brain</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-view="health">
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="secondBrain, vue globale">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="6" cy="7" r="2.5"></circle><circle cx="18" cy="7" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle>
-            <path d="M8.5 7h7M7.5 9l3 6.5M16.5 9l-3 6.5"></path>
-          </svg>
-        </span>
-        <span><strong>secondBrain</strong><small>LLM Wiki · Maquette</small></span>
-      </a>
-      <div class="demo-badge">DONNÉES DE DÉMONSTRATION</div>
-      <nav class="main-nav" aria-label="Vues du wiki">
-        <a class="nav-item" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle><path d="m7 11 3-4m4 0 3 4m-3 4-3-4"/></svg>
-          <span>Vue globale</span><span class="nav-count">12</span>
-        </a>
-        <a class="nav-item" href="provenance.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h5v5H4zM15 14h5v5h-5zM9 7h3a3 3 0 0 1 3 3v4"/><path d="m12 12 3 3"/></svg>
-          <span>Provenance</span><span class="nav-count">03</span>
-        </a>
-        <a class="nav-item active" href="sante.html" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
-          <span>Santé du wiki</span><span class="nav-count">03</span>
-        </a>
-        <a class="nav-item" href="chronologie.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v5l3 2"></path></svg>
-          <span>Chronologie</span><span class="nav-count">08</span>
-        </a>
-      </nav>
-      <div class="sidebar-section">
-        <p class="section-label">FILTRER PAR TYPE</p>
-        <button class="filter-chip" type="button" data-type-filter="concept" style="--chip-color: var(--concept)"><span class="filter-dot"></span><span>Concepts</span><span>05</span></button>
-        <button class="filter-chip" type="button" data-type-filter="entity" style="--chip-color: var(--entity)"><span class="filter-dot"></span><span>Entités</span><span>03</span></button>
-        <button class="filter-chip" type="button" data-type-filter="source" style="--chip-color: var(--source)"><span class="filter-dot"></span><span>Sources</span><span>03</span></button>
-        <button class="filter-chip" type="button" data-type-filter="synthesis" style="--chip-color: var(--synthesis)"><span class="filter-dot"></span><span>Synthèses</span><span>01</span></button>
-      </div>
-      <div class="sidebar-footer">
-        <div class="wiki-status"><span class="status-dot"></span><span>Wiki de démonstration</span><small>Maquette locale · non connectée</small></div>
-        <button class="button button-primary" type="button" data-action="ask">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
-          Demander au wiki
-        </button>
-      </div>
-    </aside>
-
+    <aside class="sidebar" data-sidebar></aside>
     <main class="main-content">
       <header class="topbar">
         <div>
           <p class="eyebrow">ESPACE DE CONNAISSANCE</p>
           <h1>Santé du wiki</h1>
-          <p class="topbar-description">Identifiez les orphelins, les contradictions et les pages à relier.</p>
+          <p class="topbar-description">Identifiez les liens cassés, orphelins, sources manquantes et contradictions explicites.</p>
         </div>
         <div class="topbar-actions">
           <label class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
             <input class="js-search" type="search" placeholder="Rechercher une page…" aria-label="Rechercher une page">
           </label>
-          <div class="avatar" aria-label="Profil de démonstration">M</div>
+          <span class="instance-badge" data-instance-badge>INSTANCE LOCALE</span>
         </div>
       </header>
-
-      <section class="workspace" aria-label="Explorateur du wiki">
+      <section class="workspace" aria-label="Audit du wiki">
         <div class="graph-panel panel">
           <div class="panel-toolbar">
             <strong class="toolbar-title">Carte de santé</strong>
             <div class="toolbar-actions">
-              <button class="tool-button" type="button" data-action="toggle-labels">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>
-                Labels
-              </button>
-              <button class="tool-button" type="button" data-zoom="fit">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg>
-                Recentrer
-              </button>
+              <button class="tool-button" type="button" data-action="toggle-labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>Labels</button>
+              <button class="tool-button" type="button" data-zoom="fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg>Recentrer</button>
             </div>
           </div>
-          <div class="flow-banner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="M12 8v5m0 3v.1"></path></svg>
-            Audit de démonstration <span>· 1 contradiction · 1 orphelin · 1 page sans source</span>
-          </div>
+          <div class="flow-banner" data-health-banner></div>
           <div class="graph-canvas">
-            <div class="canvas-badge"><span class="status-dot"></span><span data-graph-badge>13 pages indexées</span></div>
+            <div class="canvas-badge"><span class="status-dot"></span><span data-graph-badge>0 page locale</span></div>
             <div class="canvas-legend" aria-label="Légende">
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--concept)"></span>Concept</span>
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--entity)"></span>Entité</span>
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--source)"></span>Source</span>
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--synthesis)"></span>Synthèse</span>
             </div>
-            <svg id="knowledge-graph" data-graph="health" role="img" aria-label="Graphe interactif des pages du wiki"></svg>
+            <svg id="knowledge-graph" data-graph="health" role="img" aria-label="Carte de santé de ce Second Brain"></svg>
             <div class="graph-controls" aria-label="Contrôles du graphe">
               <button type="button" data-zoom="in" aria-label="Zoom avant">+</button>
               <button type="button" data-zoom="out" aria-label="Zoom arrière">−</button>
-              <button type="button" data-zoom="fit" aria-label="Recentrer le graphe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg>
-              </button>
+              <button type="button" data-zoom="fit" aria-label="Recentrer le graphe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></button>
             </div>
-            <div class="canvas-hint">Les pointillés rouges signalent une contradiction · cliquez sur un nœud pour l’inspecter</div>
+            <div class="canvas-hint">Les pointillés rouges signalent une contradiction explicite · cliquez pour inspecter</div>
           </div>
           <div class="graph-footer">
             <div class="canvas-legend">
@@ -114,49 +58,17 @@
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--blue)"></span>Synthèse</span>
               <span class="legend-item"><span class="legend-dot" style="--legend-color: var(--danger)"></span>Contradiction</span>
             </div>
-            <span class="graph-stats" data-graph-stats>13 pages · 21 liens</span>
-            <span class="graph-stats" data-visible-count>13 pages visibles</span>
+            <span class="graph-stats" data-graph-stats>0 page · 0 lien</span>
+            <span class="graph-stats" data-visible-count>0 page visible</span>
           </div>
         </div>
-
-        <aside class="detail-panel panel" data-detail="health" aria-label="Points d’attention du wiki">
-          <div class="detail-header">
-            <span class="type-pill danger">Audit</span>
-            <button class="icon-button" type="button" data-action="run-lint" aria-label="Lancer le lint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg>
-            </button>
-          </div>
-          <h2>Points d’attention</h2>
-          <p class="detail-description">Trois signaux à examiner dans cette maquette de données.</p>
-          <div class="health-summary">
-            <div class="health-stat success"><strong>88</strong><small>Score de santé</small></div>
-            <div class="health-stat danger"><strong>03</strong><small>Alertes</small></div>
-            <div class="health-stat"><strong>13</strong><small>Pages</small></div>
-          </div>
-          <div class="issue-list" id="health-issues">
-            <button class="issue-card" type="button" data-select="provenance">
-              <span class="issue-icon">!</span>
-              <span><strong>Contradiction détectée</strong><small>Provenance et Audit &amp; lint présentent deux formulations concurrentes.</small></span>
-            </button>
-            <button class="issue-card" type="button" data-select="unlinked">
-              <span class="issue-icon">○</span>
-              <span><strong>Page orpheline</strong><small>Idée orpheline n’est reliée à aucun concept ou source.</small></span>
-            </button>
-            <button class="issue-card" type="button" data-select="audit">
-              <span class="issue-icon">◇</span>
-              <span><strong>Source à compléter</strong><small>Audit &amp; lint ne cite pas encore toutes ses sources.</small></span>
-            </button>
-          </div>
-          <div class="health-note">Le lint réel signalera ces alertes à partir des wikilinks, du frontmatter et des sources citatives.</div>
-          <div class="detail-actions">
-            <button class="button" type="button" data-action="run-lint">Relancer le lint</button>
-            <button class="button button-primary" type="button" data-action="ask">Demander un correctif</button>
-          </div>
-        </aside>
+        <aside class="detail-panel panel" data-detail="health" aria-label="Points d’attention du wiki"></aside>
       </section>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/core.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

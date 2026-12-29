@@ -3,148 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Maquette HTML de la chronologie du LLM Wiki">
-  <title>Chronologie · secondBrain</title>
+  <meta name="description" content="Chronologie réelle des opérations du LLM Wiki de ce Second Brain">
+  <title>Chronologie · Second Brain</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-view="timeline">
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="secondBrain, vue globale">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="6" cy="7" r="2.5"></circle><circle cx="18" cy="7" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle>
-            <path d="M8.5 7h7M7.5 9l3 6.5M16.5 9l-3 6.5"></path>
-          </svg>
-        </span>
-        <span><strong>secondBrain</strong><small>LLM Wiki · Maquette</small></span>
-      </a>
-      <div class="demo-badge">DONNÉES DE DÉMONSTRATION</div>
-      <nav class="main-nav" aria-label="Vues du wiki">
-        <a class="nav-item" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle><path d="m7 11 3-4m4 0 3 4m-3 4-3-4"/></svg>
-          <span>Vue globale</span><span class="nav-count">12</span>
-        </a>
-        <a class="nav-item" href="provenance.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h5v5H4zM15 14h5v5h-5zM9 7h3a3 3 0 0 1 3 3v4"/><path d="m12 12 3 3"/></svg>
-          <span>Provenance</span><span class="nav-count">03</span>
-        </a>
-        <a class="nav-item" href="sante.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
-          <span>Santé du wiki</span><span class="nav-count">03</span>
-        </a>
-        <a class="nav-item active" href="chronologie.html" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"></circle><path d="M12 7v5l3 2"></path></svg>
-          <span>Chronologie</span><span class="nav-count">05</span>
-        </a>
-      </nav>
-      <div class="sidebar-section">
-        <p class="section-label">FILTRER PAR TYPE</p>
-        <button class="filter-chip" type="button" data-type-filter="concept" style="--chip-color: var(--concept)"><span class="filter-dot"></span><span>Concepts</span><span>05</span></button>
-        <button class="filter-chip" type="button" data-type-filter="entity" style="--chip-color: var(--entity)"><span class="filter-dot"></span><span>Entités</span><span>03</span></button>
-        <button class="filter-chip" type="button" data-type-filter="source" style="--chip-color: var(--source)"><span class="filter-dot"></span><span>Sources</span><span>03</span></button>
-        <button class="filter-chip" type="button" data-type-filter="synthesis" style="--chip-color: var(--synthesis)"><span class="filter-dot"></span><span>Synthèses</span><span>01</span></button>
-      </div>
-      <div class="sidebar-footer">
-        <div class="wiki-status"><span class="status-dot"></span><span>Wiki de démonstration</span><small>Maquette locale · non connectée</small></div>
-        <button class="button button-primary" type="button" data-action="ask">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
-          Demander au wiki
-        </button>
-      </div>
-    </aside>
-
+    <aside class="sidebar" data-sidebar></aside>
     <main class="main-content">
       <header class="topbar">
         <div>
           <p class="eyebrow">ESPACE DE CONNAISSANCE</p>
           <h1>Chronologie</h1>
-          <p class="topbar-description">Suivez la construction du wiki, de l’ingestion à l’audit.</p>
+          <p class="topbar-description">Suivez la construction du wiki à partir des entrées datées de <code>wiki/log.md</code>.</p>
         </div>
         <div class="topbar-actions">
           <label class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
-            <input class="js-search" type="search" placeholder="Rechercher une page…" aria-label="Rechercher une page">
+            <input class="js-search" type="search" placeholder="Rechercher une opération…" aria-label="Rechercher une opération">
           </label>
-          <div class="avatar" aria-label="Profil de démonstration">M</div>
+          <span class="instance-badge" data-instance-badge>INSTANCE LOCALE</span>
         </div>
       </header>
-
       <section class="timeline-workspace" aria-label="Chronologie des opérations du wiki">
         <div class="timeline-panel panel">
           <div class="timeline-header">
-            <div><h2>Activité du wiki</h2><p>Les opérations qui font grandir la base de connaissance.</p></div>
-            <span class="type-pill success">À jour</span>
+            <div><h2>Activité du wiki</h2><p>Les opérations réellement consignées dans le journal local.</p></div>
+            <span class="type-pill success" data-timeline-visible>0 / 0 opérations</span>
           </div>
-          <div class="timeline">
-            <div class="timeline-item" data-type="concept">
-              <div class="timeline-date">15 févr.<small>2025</small></div>
-              <div class="timeline-marker" style="--marker-color: var(--danger)"></div>
-              <div class="timeline-card">
-                <div class="timeline-card-top"><h3>Audit &amp; lint</h3><span class="type-pill danger">Audit</span></div>
-                <p>Trois points d’attention ont été détectés dans le graphe de démonstration.</p>
-                <div class="timeline-pages"><a class="page-chip" href="index.html?page=audit">Audit &amp; lint</a><a class="page-chip" href="index.html?page=unlinked">Idée orpheline</a></div>
-              </div>
-            </div>
-            <div class="timeline-item" data-type="synthesis">
-              <div class="timeline-date">14 févr.<small>2025</small></div>
-              <div class="timeline-marker" style="--marker-color: var(--synthesis)"></div>
-              <div class="timeline-card">
-                <div class="timeline-card-top"><h3>Synthèse compilée</h3><span class="type-pill synthesis">Synthèse</span></div>
-                <p>Les sources et les concepts ont été croisés dans une nouvelle page.</p>
-                <div class="timeline-pages"><a class="page-chip" href="index.html?page=synthesis">Carte du second brain</a><a class="page-chip" href="index.html?page=memory">Mémoire augmentée</a></div>
-              </div>
-            </div>
-            <div class="timeline-item" data-type="source">
-              <div class="timeline-date">13 févr.<small>2025</small></div>
-              <div class="timeline-marker" style="--marker-color: var(--source)"></div>
-              <div class="timeline-card">
-                <div class="timeline-card-top"><h3>Notes ingérées</h3><span class="type-pill source">Ingest</span></div>
-                <p>Une source brute a été résumée et reliée aux pages existantes.</p>
-                <div class="timeline-pages"><a class="page-chip" href="index.html?page=source-notes">Notes de lecture</a><a class="page-chip" href="index.html?page=provenance">Provenance</a></div>
-              </div>
-            </div>
-            <div class="timeline-item" data-type="concept">
-              <div class="timeline-date">12 févr.<small>2025</small></div>
-              <div class="timeline-marker" style="--marker-color: var(--concept)"></div>
-              <div class="timeline-card">
-                <div class="timeline-card-top"><h3>Premier graphe compilé</h3><span class="type-pill concept">Compile</span></div>
-                <p>Les concepts et les relations ont été organisés dans le wiki.</p>
-                <div class="timeline-pages"><a class="page-chip" href="index.html?page=llm-wiki">LLM Wiki</a><a class="page-chip" href="index.html?page=graph">Graphe sémantique</a></div>
-              </div>
-            </div>
-            <div class="timeline-item" data-type="entity">
-              <div class="timeline-date">08 févr.<small>2025</small></div>
-              <div class="timeline-marker" style="--marker-color: var(--entity)"></div>
-              <div class="timeline-card">
-                <div class="timeline-card-top"><h3>Source ajoutée</h3><span class="type-pill entity">Source</span></div>
-                <p>La première source brute est arrivée dans le dossier raw/.</p>
-                <div class="timeline-pages"><a class="page-chip" href="index.html?page=source-pattern">LLM Wiki pattern</a></div>
-              </div>
-            </div>
-          </div>
+          <div class="timeline" data-timeline></div>
         </div>
-        <aside class="activity-panel panel">
-          <span class="type-pill concept">Journal</span>
-          <h2>Votre wiki prend forme</h2>
-          <p>Une trace lisible des opérations, sans encombrer le graphe principal.</p>
-          <div class="activity-score"><strong>05</strong><span>opérations<br>enregistrées</span></div>
-          <div class="activity-stats">
-            <div class="activity-stat"><span>Pages créées</span><strong>12</strong></div>
-            <div class="activity-stat"><span>Liens établis</span><strong>20</strong></div>
-            <div class="activity-stat"><span>Sources ingérées</span><strong>03</strong></div>
-            <div class="activity-stat"><span>Alertes ouvertes</span><strong>03</strong></div>
-          </div>
-          <div class="health-note">Dans une version connectée, cette frise s’alimenterait directement depuis wiki/log.md.</div>
-          <div class="detail-actions">
-            <button class="button" type="button" data-action="ask">Explorer le journal</button>
-            <button class="button button-primary" type="button" data-action="ask">Demander au wiki</button>
-          </div>
-        </aside>
+        <aside class="activity-panel panel" data-activity></aside>
       </section>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/core.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Suivi Git local du Second Brain">
+  <title>Suivi Git · Second Brain</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-view="git" data-git-view>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">VERSIONS &amp; TRAÇABILITÉ</p>
+          <h1>Suivi Git</h1>
+          <p class="topbar-description">Consultez la branche, les changements non commités et l’historique du dépôt de cette instance.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input class="git-search" type="search" placeholder="Rechercher un commit ou un fichier…" aria-label="Rechercher un commit ou un fichier">
+          </label>
+          <span class="instance-badge" data-instance-badge>INSTANCE LOCALE</span>
+        </div>
+      </header>
+      <section class="workspace git-workspace" aria-label="Suivi du dépôt Git local">
+        <div class="graph-panel panel git-panel">
+          <div class="panel-toolbar">
+            <strong class="toolbar-title">Historique du dépôt local</strong>
+            <div class="toolbar-actions">
+              <button class="tool-button" type="button" data-action="refresh-git" title="Copier la commande de régénération du snapshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg>Actualiser</button>
+            </div>
+          </div>
+          <div class="git-status-bar">
+            <div class="git-status-cell"><small>BRANCHE</small><strong data-git-branch>—</strong></div>
+            <div class="git-status-cell"><small>ÉTAT DU DÉPÔT</small><strong class="git-status-value" data-git-status>—</strong></div>
+            <div class="git-status-cell"><small>DERNIER COMMIT</small><strong data-git-latest>—</strong></div>
+          </div>
+          <div class="git-overview">
+            <div><span>DÉPÔT</span><strong data-git-repository>—</strong></div>
+            <div><span>AVANCE / RETARD</span><strong data-git-ahead-behind>— / —</strong></div>
+            <div><span>FICHIERS MODIFIÉS</span><strong data-git-changed>—</strong></div>
+          </div>
+          <details class="git-changes" data-git-changes>
+            <summary><span>Changements non commités</span><strong data-git-changes-count>—</strong></summary>
+            <div class="git-changes-list" data-git-changes-list></div>
+          </details>
+          <div class="git-list-header">
+            <div><h2>Historique des commits</h2><p data-git-list-description>Lecture du snapshot local…</p></div>
+            <span data-git-visible-count>00 commits</span>
+          </div>
+          <div class="git-commit-list" id="git-commit-list" aria-live="polite"></div>
+        </div>
+        <aside class="detail-panel panel" data-detail="git" aria-label="Détail du commit sélectionné"></aside>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/git.js"></script>
+</body>
+</html>
