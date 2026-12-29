@@ -1,18 +1,22 @@
 # Wiki Index
 
+> **Jeu de démonstration fictif** : toutes les pages listées ci-dessous contiennent des données factices.
+
 Catalog of all pages in this knowledge base. This file is updated by the LLM after every ingest operation.
 
 ## Concepts
-<!-- LLM: List all concept pages here -->
+- [[methode-horizon-fictive]]
+- [[capital-connaissance-fictif]]
 
 ## Entities
-<!-- LLM: List all entity pages here -->
+- [[Alice Exemple]]
+- [[Organisation Lumen Fictive]]
 
 ## Sources
-<!-- LLM: List all source summary pages here -->
+- [[2026-12-29-source-fictive-demonstration]]
 
 ## Syntheses
-<!-- LLM: List all synthesis pages here -->
+- [[synthese-demonstration-fictive]]
 
 ---
-*Last updated: YYYY-MM-DD*
+*Last updated: 2026-12-29*
