@@ -1,0 +1,23 @@
+SECOND BRAIN — MODE SIMPLE POUR WINDOWS
+========================================
+
+POUR OUVRIR VOTRE SECOND BRAIN
+1. Double-cliquez sur le fichier "Ouvrir Second Brain.vbs".
+2. Patientez quelques secondes.
+3. Votre navigateur s'ouvre tout seul sur votre base de connaissances.
+
+Aucun terminal noir ne s'affiche. Il n'y a aucune commande à taper.
+
+POUR FERMER VOTRE SECOND BRAIN
+Double-cliquez sur le fichier "Fermer Second Brain.vbs".
+Vous pouvez ensuite fermer l'onglet de votre navigateur.
+
+POUR UN AUTRE PROJET
+Copiez le dossier "app" dans ce projet, puis double-cliquez sur
+"app/Ouvrir Second Brain.vbs" dans ce nouveau projet.
+
+SI RIEN NE S'OUVRE
+Vérifiez que vous avez bien double-cliqué sur le fichier "Ouvrir".
+Si Windows demande avec quel programme ouvrir le fichier, choisissez
+"Microsoft Windows Based Script Host" (wscript.exe).
+Sinon, demandez de l'aide à la personne qui vous a donné ce dossier.
