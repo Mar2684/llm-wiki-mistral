@@ -1,160 +1,73 @@
-# Second Brain — LLM Wiki
+# secondBrain — LLM Wiki
 
-Une base de connaissances personnelle alimentée par LLM, basée sur le pattern [LLM Wiki d'Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+Ce dossier est une **base de connaissances LLM Wiki**. Il contient les sources, les pages et les règles de ce projet ; il ne contient ni le code ni les lanceurs de l’application de consultation.
 
-## Pour commencer (vous ne connaissez rien à cela ?)
-
-1. **Déposez vos sources** dans le dossier `raw/` (PDF, articles, notes, etc.)
-2. **Ouvrez une session Vibe** dans ce dossier
-3. **Dites à l'LLM** : « Ingère les sources dans raw/ et construis le wiki »
-4. **Posez des questions** : « Qu'est-ce que X ? », « Explique la différence entre A et B »
-5. **Visualisez** : double-cliquez sur `Ouvrir Second Brain.vbs` (Windows) ou lancez `python app/serve.py`
-
-C'est tout. L'LLM s'occupe du reste.
-
----
-
-## Qu'est-ce que c'est ?
-
-Un système où :
-- **raw/** contient vos sources brutes — **immuables**, ne jamais les modifier
-- **wiki/** contient la base de connaissances générée par LLM — pages interconnectées avec des wikilinks `[[page]]`
-- **app/** est une interface graphique locale pour visualiser le wiki
-- L'LLM compile vos sources en pages wiki structurées et répond à vos questions **avec citations**
-
-## Commandes pour l'LLM
-
-Dites simplement en langage naturel :
-
-| Vous dites | L'LLM fait |
-|------------|------------|
-| « Ingère les sources » | Lit raw/, crée les pages wiki |
-| « Qu'est-ce que X ? » | Cherche dans le wiki, répond avec citations |
-| « Ajoute ce fichier » | Ingère une nouvelle source, met à jour le wiki |
-| « Fais un check » | Audite les contradictions, orphelins, gaps |
-| « Capture cette session » | Sauvegarde la conversation en source |
-
-## Structure
+## Contenu du projet
 
 ```text
 secondBrain/
-├── Ouvrir Second Brain.vbs  # Double-clic launcher (Windows)
-├── Fermer Second Brain.vbs  # Double-clic shutdown (Windows)
-├── raw/              # Vos sources brutes (immuables)
-├── wiki/             # Base de connaissances générée par LLM
-│   ├── index.md      # Catalogue de toutes les pages
-│   ├── log.md        # Journal des opérations
-│   ├── concepts/     # Idées, théories, frameworks
-│   ├── entities/     # Personnes, organisations, lieux
-│   ├── sources/      # Résumé de chaque source
-│   └── synthesis/    # Synthèses cross-source
-├── app/              # Interface graphique locale
-│   ├── index.html    # Graphe global (page par défaut)
-│   ├── provenance.html
-│   ├── sante.html
-│   ├── chronologie.html
-│   ├── git.html
-│   ├── build.py      # Compile wiki + Git → snapshot
-│   ├── serve.py      # Serveur local
-│   ├── assets/       # JS/CSS du frontend
-│   ├── data/         # Fichiers générés (snapshot.js, logs)
-│   └── tests/        # Tests Python et Node
-├── templates/        # Templates de pages (référence)
-├── .vibe/skills/     # Skills d'opération LLM
-├── AGENTS.md         # Schéma pour l'LLM (lu au démarrage)
-└── README.md         # Ce fichier
+├── raw/        # sources immuables, à ne pas modifier
+├── wiki/       # pages, index.md et log.md entretenus par le compilateur LLM
+├── templates/  # modèles de pages
+├── .vibe/      # skills et configuration Vibe du projet
+└── AGENTS.md   # règles actives pour les agents
 ```
 
-## Application graphique
+## Enrichir le wiki avec Vibe
 
-L'application offre :
-- Un **graphe global** interactif des pages wiki
-- La **provenance** des informations (sources → concepts → synthèses)
-- Un contrôle de **santé** du wiki (liens cassés, orphelins)
-- Une **chronologie** des opérations
-- Une vue **Git** du dépôt local
+Ouvrez **ce dossier** dans Vibe pour ajouter ou interroger ses connaissances :
 
-### Windows — sans terminal (mode simple)
+- « Ingère le fichier « nom-du-fichier » dans raw/ et ajoute-le au wiki. »
+- « Qu’est-ce que X ? Cite les sources. »
+- « Fais un check du wiki. »
+- « Capture cette session en source. »
 
-**Pour ouvrir :**
-1. Double-cliquez sur `Ouvrir Second Brain.vbs`
-2. Patientez quelques secondes
-3. Votre navigateur s'ouvre tout seul sur votre base de connaissances
+Vibe crée ou met à jour les pages dans `wiki/`, le catalogue et le journal. Les sources de `raw/` restent immuables.
 
-Aucun terminal noir ne s'affiche. Il n'y a aucune commande à taper.
+## Consulter avec Second Brain 3.1.0
 
-**Pour fermer :**
-Double-cliquez sur `Fermer Second Brain.vbs`. Vous pouvez ensuite fermer l'onglet de votre navigateur.
+**Second Brain 3.1.0** est une application Windows native distincte pour explorer plusieurs LLM Wikis. Elle affiche l’interface dans une vraie fenêtre Windows avec WebView2, sans ouvrir de navigateur visible.
 
-**Si rien ne s'ouvre :**
-- Vérifiez que vous avez bien double-cliqué sur le fichier « Ouvrir »
-- Si Windows demande avec quel programme ouvrir le fichier, choisissez « Microsoft Windows Based Script Host » (wscript.exe)
-- Sinon, demandez de l'aide à la personne qui vous a donné ce dossier
+### Installer le package autonome
 
-### Avec Python
+1. Téléchargez [SecondBrain-3.1.0-installer.zip](https://github.com/Mar2684/llm-wiki-mistral/releases/download/v3.1.0/SecondBrain-3.1.0-installer.zip).
+2. Extrayez l’archive dans un dossier de votre choix.
+3. Double-cliquez sur **Installer Second Brain.vbs** et confirmez seulement les imports éventuellement proposés.
 
-```bash
-python app/serve.py
-```
+Prérequis sur le poste :
 
-Options :
-```bash
-python app/serve.py --port 8765   # port fixe
-python app/serve.py --no-browser  # afficher l'URL sans ouvrir le navigateur
-python app/serve.py --no-build    # servir le snapshot existant
-```
+| Élément | Nécessaire ? | Rôle |
+|---|---:|---|
+| Windows 10/11 x64 | Oui | Accueille la fenêtre native. |
+| Python 3 sur `PATH` | Oui | Compile les pages et fait fonctionner le moteur local. |
+| Microsoft Edge WebView2 Runtime | Oui | Affiche l’interface dans la fenêtre native. |
+| .NET Runtime ou SDK | Non | Le runtime nécessaire est inclus dans le package. |
+| Git | Facultatif | Affiche l’historique des projets qui utilisent Git. |
+| Vibe | Facultatif | Ajoute et interroge les connaissances avec l’IA. |
 
-Pour actualiser après des changements :
+L’installation est par utilisateur, sans élévation. Le programme est installé dans `%LOCALAPPDATA%\SecondBrain\app` ; le registre des projets, les snapshots et les journaux sont conservés dans `%LOCALAPPDATA%\SecondBrain\data`.
 
-```bash
-python app/build.py
-```
+### Fonctionnalités
 
-### Pour un autre projet
+| Écran | Usage |
+|---|---|
+| **Vue globale** | Explorer les pages et leurs connexions ; c’est la vue par défaut. |
+| **Provenance** | Suivre les sources vers les concepts, entités et synthèses. |
+| **Santé du wiki** | Repérer les liens cassés, pages isolées et métadonnées manquantes. |
+| **Chronologie** | Retrouver les opérations datées du wiki. |
+| **Suivi Git** | Consulter la branche, les changements et les commits locaux si Git est disponible. |
+| **Gérer les projets** | Ajouter, choisir ou retirer un dossier de la liste, sans supprimer ses fichiers. |
 
-Copiez le dossier `app/` dans ce projet, puis double-cliquez sur `app/Ouvrir Second Brain.vbs` dans ce nouveau projet (ou lancez `python app/serve.py` depuis la racine du nouveau projet).
+Le graphe permet de glisser-déplacer, zoomer avec la molette ou les boutons, ajuster toute la vue et recentrer la sélection. Les grands graphes utilisent une grille pour éviter les chevauchements et des labels adaptatifs.
 
-Chaque instance utilise exclusivement le `wiki/` et le `.git/` situés à côté de son propre dossier `app/`. Plusieurs instances peuvent tourner en même temps.
+### Utilisation au quotidien
 
-Voir [app/README.md](app/README.md) pour les détails techniques.
-
-## Templates de pages
-
-Les templates dans `templates/` définissent la structure :
-- **concept.md** — idées, théories, frameworks
-- **entity.md** — personnes, organisations, lieux
-- **source.md** — résumés de sources
-- **synthesis.md** — synthèses de haut niveau
-
-## Rules
-
-1. Ne jamais modifier `raw/` — les sources sont immuables
-2. Toujours mettre à jour `index.md` après les changements
-3. Toujours ajouter au `log.md` après chaque opération
-4. Toujours citer les sources dans les réponses
-5. Maintenir les références croisées — lier les pages liées
-6. Signaler les contradictions
-7. Garder les pages concises — résumés, pas des dumps
+- Choisissez le projet actif dans le menu **Second Brain actif**, ou ajoutez un dossier avec **Gérer les projets → Parcourir…**.
+- Cliquez sur **Actualiser** après une modification du wiki : seul le projet actif est recompilé. L’affichage est un instantané, pas un flux temps réel.
+- L’application ne réécrit ni `raw/`, ni `wiki/`, ni `.git/`. Elle ne fait aucune commande Git distante.
+- **Demander au wiki** effectue une recherche locale classée ; ce n’est pas une génération d’IA.
+- La désinstallation retire le programme et les raccourcis, mais conserve les projets, le registre, les snapshots et les journaux.
 
 ## Git
 
-Versionnez ce dossier. Committez après chaque ingest. Cela permet le rollback.
-
-## Pour aller plus loin
-
-- Utilisez **Obsidian** comme alternative pour visualiser le graphe Markdown
-- Éditez **AGENTS.md** pour adapter le schéma à vos besoins
-- Les skills dans **.vibe/skills/** définissent les opérations disponibles
-- Copiez tout ce dossier pour créer un nouveau second brain pour un autre projet
-
-## Réutiliser ce template
-
-Pour créer un nouveau second brain :
-
-1. Copiez tout ce dossier, y compris `app/`
-2. Renommez-le
-3. Commencez à ajouter des sources dans `raw/`
-4. Ouvrez une session Vibe et commencez à ingérer
-5. Lancez `python app/serve.py` dans le nouveau dossier
-
-Pour un Second Brain existant créé sans l'app, copiez uniquement le dossier `app/` dans sa racine.
+Versionnez ce dossier pour permettre le rollback. Les opérations d’ingestion du wiki doivent être commitées après leur exécution.

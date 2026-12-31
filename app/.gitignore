@@ -1,6 +1,0 @@
-__pycache__/
-*.py[cod]
-data/snapshot.js
-data/server.ini
-data/server.ini.tmp
-data/server.log
