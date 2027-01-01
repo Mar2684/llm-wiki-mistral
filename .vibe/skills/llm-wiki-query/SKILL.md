@@ -9,7 +9,7 @@ Lookup une information dans le wiki structuré et répond avec citations.
 
 ## Steps
 
-1. **Locate** les pages pertinentes via `wiki/index.md`
+1. **Locate** les pages pertinentes via `llm-wiki/wiki/index.md`
 2. **Read** les pages clés en suivant les wikilinks
 3. **Synthesize** une réponse avec citations `[[page]]`
 4. **Suggest** 1-2 pages connexes à explorer
