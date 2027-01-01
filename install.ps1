@@ -148,7 +148,7 @@ function Main {
     Write-Info "Ton second brain est prêt !"
     Write-Host ""
     Write-Info "Prochaines étapes:"
-    Write-Host "  1. Ajoute des sources dans raw/"
+    Write-Host "  1. Ajoute des sources dans llm-wiki/raw/"
     Write-Host "  2. Ouvre une session Vibe dans ce dossier"
     Write-Host "  3. Dis: 'Ingère les sources'"
 }

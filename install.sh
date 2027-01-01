@@ -197,7 +197,7 @@ main() {
     log_info "Ton second brain est prêt !"
     echo
     log_info "Prochaines étapes:"
-    echo "  1. Ajoute des sources dans raw/"
+    echo "  1. Ajoute des sources dans llm-wiki/raw/"
     echo "  2. Ouvre une session Vibe dans ce dossier"
     echo "  3. Dis: 'Ingère les sources'"
 }

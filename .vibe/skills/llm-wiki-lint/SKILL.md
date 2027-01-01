@@ -14,7 +14,7 @@ Audit la santé et la cohérence du wiki.
 3. **Verify** que tous les wikilinks `[[page]]` resolvent
 4. **Flag** claims potentiellement obsolètes
 5. **Identify** gaps (concepts mentioned mais non documentés)
-6. **Report** dans `wiki/lint-report.md`
+6. **Report** dans `llm-wiki/wiki/lint-report.md`
 
 ## Done when
 

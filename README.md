@@ -6,9 +6,10 @@ Ce dossier est une **base de connaissances LLM Wiki**. Il contient les sources, 
 
 ```text
 secondBrain/
-├── raw/        # sources immuables, à ne pas modifier
-├── wiki/       # pages, index.md et log.md entretenus par le compilateur LLM
-├── templates/  # modèles de pages
+├── llm-wiki/   # Tout le LLM Wiki est contenu ici
+│   ├── raw/        # sources immuables, à ne pas modifier
+│   ├── wiki/       # pages, index.md et log.md entretenus par le compilateur LLM
+│   └── templates/  # modèles de pages
 ├── .vibe/      # skills et configuration Vibe du projet
 └── AGENTS.md   # règles actives pour les agents
 ```
@@ -17,12 +18,12 @@ secondBrain/
 
 Ouvrez **ce dossier** dans Vibe pour ajouter ou interroger ses connaissances :
 
-- « Ingère le fichier « nom-du-fichier » dans raw/ et ajoute-le au wiki. »
+- « Ingère le fichier « nom-du-fichier » dans llm-wiki/raw/ et ajoute-le au wiki. »
 - « Qu’est-ce que X ? Cite les sources. »
 - « Fais un check du wiki. »
 - « Capture cette session en source. »
 
-Vibe crée ou met à jour les pages dans `wiki/`, le catalogue et le journal. Les sources de `raw/` restent immuables.
+Vibe crée ou met à jour les pages dans `llm-wiki/wiki/`, le catalogue et le journal. Les sources de `llm-wiki/raw/` restent immuables.
 
 ## Consulter avec Second Brain 3.1.0
 
@@ -62,9 +63,9 @@ Le graphe permet de glisser-déplacer, zoomer avec la molette ou les boutons, aj
 
 ### Utilisation au quotidien
 
-- Choisissez le projet actif dans le menu **Second Brain actif**, ou ajoutez un dossier avec **Gérer les projets → Parcourir…**.
+- Choisissez le projet actif dans le menu **Second Brain actif**, ou ajoutez un dossier avec **Gérer les projets → Parcourir…** en sélectionnant le sous-dossier `llm-wiki/` de ce projet.
 - Cliquez sur **Actualiser** après une modification du wiki : seul le projet actif est recompilé. L’affichage est un instantané, pas un flux temps réel.
-- L’application ne réécrit ni `raw/`, ni `wiki/`, ni `.git/`. Elle ne fait aucune commande Git distante.
+- L’application ne réécrit ni `llm-wiki/raw/`, ni `llm-wiki/wiki/`, ni `.git/`. Elle ne fait aucune commande Git distante.
 - **Demander au wiki** effectue une recherche locale classée ; ce n’est pas une génération d’IA.
 - La désinstallation retire le programme et les raccourcis, mais conserve les projets, le registre, les snapshots et les journaux.
 
